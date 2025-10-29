@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Bảng đơn hàng</h3>
+<table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>ID</th>
+        <th>Tên khách hàng</th>
+        <th>Số lượng đặt</th>
+        <th>Trạng thái</th>
+        <th>Sản phẩm</th>
+        <th>Chức năng</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="donHang, st : ${listDonHang}" th:object="${donHang}">
+        <td th:text="${st.index + 1}"></td>
+        <td th:text="*{id}"></td>
+        <td th:text="*{tenKhachHang}"></td>
+        <td th:text="*{soLuongDat}"></td>
+        <td th:text="*{trangThai ? 'Đã thanh toán' : 'Chưa thanh toán'}"></td>
+        <td th:text="*{sanPham.tenSanPham}"></td>
+        <td>
+            <a th:href="@{|/donhang/viewUpdate/*{id}|}">Sửa</a> |
+            <a th:href="@{|/donhang/xoa?id=*{id}|}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa không?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a th:href="@{|/donhang/phanTrang?page=0|}">First</a>
+<a th:href="@{|/donhang/phanTrang?page=${listDonHang.isFirst() ? 0 : listDonHang.getNumber() - 1}|}">Prev</a>
+<a th:href="@{|/donhang/phanTrang?page=${listDonHang.isLast() ? listDonHang.getTotalPages() - 1 : listDonHang.getNumber() + 1}|}">Next</a>
+<a th:href="@{|/donhang/phanTrang?page=${listDonHang.getTotalPages() - 1}|}">last</a>
+</body>
+</html>

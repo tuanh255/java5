@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+Sửa đơn hàng
+<form action="/donhang/sua" method="post">
+    Id: <input type="text" name="id" th:value="${donHang.id}"> <br>
+    Tên khách hàng: <input type="text" name="tenKhachHang" th:value="${donHang.tenKhachHang}"> <br>
+    Số lượng đặt: <input type="text" name="soLuongDat" th:value="${donHang.soLuongDat}"> <br>
+    Trạng thái:
+        Đã thanh toán <input type="radio" name="trangThai" value="true" th:field="${donHang.trangThai}">
+        Chưa thanh toán <input type="radio" name="trangThai" value="false" th:field="${donHang.trangThai}"> <br>
+    Sản phẩm:
+    <select name="sanPham">
+        <option>--Chọn sản phẩm--</option>
+        <th:block th:each="sanPham :${listSanPham}">
+            <option th:value="${sanPham.id}" th:text="${sanPham.tenSanPham}" th:selected="${donHang.id == donHang.sanPham.id}"></option>
+        </th:block>
+    </select>
+    <button type="submit">Submit</button>
+
+</form>
+</body>
+</html>

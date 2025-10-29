@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đơn hàng</title>
+</head>
+<body>
+
+<h3>Tìm kiếm theo tên:</h3>
+<form action="/donhang/timKiem" method="get">
+    Nội dung tìm kiếm:
+    <input type="text" name="search">
+    <button type="submit">Tìm</button>
+</form>
+
+<hr>
+
+<h3>Thêm đơn hàng:</h3>
+<form action="/donhang/them" method="post" th:object="${dh}">
+    Tên khách hàng:
+    <input type="text" th:field="*{tenKhachHang}">
+    <i th:errors="*{tenKhachHang}"></i>
+    <br>
+
+    Số lượng đặt:
+    <input type="text" th:field="*{soLuongDat}">
+    <i th:errors="*{soLuongDat}"></i>
+    <br>
+
+    Trạng thái:
+    Đã thanh toán <input type="radio" th:field="*{trangThai}" value="true">
+    Chưa thanh toán <input type="radio" th:field="*{trangThai}" value="false">
+    <i th:errors="*{trangThai}"></i>
+    <br>
+
+    Sản phẩm:
+    <select th:field="*{sanPham}">
+        <option value="">--Chọn sản phẩm--</option>
+        <option th:each="sanPham : ${listSanPham}"
+                th:value="${sanPham.id}"
+                th:text="${sanPham.tenSanPham}"></option>
+    </select>
+    <i th:errors="*{sanPham}"></i>
+    <br>
+
+    <button type="submit">Thêm</button>
+</form>
+
+<hr>
+
+<h3>Bảng đơn hàng</h3>
+<table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+    <tr>
+        <th>STT</th>
+        <th>ID</th>
+        <th>Tên khách hàng</th>
+        <th>Số lượng đặt</th>
+        <th>Trạng thái</th>
+        <th>Sản phẩm</th>
+        <th>Chức năng</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="donHang, st : ${listDonHang}" th:object="${donHang}">
+        <td th:text="${st.index + 1}"></td>
+        <td th:text="*{id}"></td>
+        <td th:text="*{tenKhachHang}"></td>
+        <td th:text="*{soLuongDat}"></td>
+        <td th:text="*{trangThai ? 'Đã thanh toán' : 'Chưa thanh toán'}"></td>
+        <td th:text="*{sanPham.tenSanPham}"></td>
+        <td>
+            <a th:href="@{|/donhang/viewUpdate/*{id}|}">Sửa</a> |
+            <a th:href="@{|/donhang/xoa?id=*{id}|}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa không?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

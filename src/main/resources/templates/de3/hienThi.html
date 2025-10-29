@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Thêm đặt phòng: </h3>
+<form action="/datphong/them" method="post" th:object="${dp}">
+    Tên khách hàng: <input type="text" th:field="*{tenKhachHang}"> <i th:errors="*{tenKhachHang}"></i> <br>
+    Số đêm đặt: <input type="number" th:field="*{soDemDat}"> <i th:errors="*{soDemDat}"></i> <br>
+    Trạng thái:
+        Đã thanh toán <input type="radio" th:field="*{trangThai}" value="true">
+        Chưa thanh toán <input type="radio" th:field="*{trangThai}" value="false">
+        <i th:errors="*{trangThai}"></i> <br>
+    Phòng:
+    <select th:field="*{phong}">
+        <option value="">--Chon--</option>
+        <option th:each="phong :${listPhong}" th:value="${phong.id}" th:text="${phong.tenPhong}"></option>
+    </select>
+    <i th:errors="*{phong}"></i>
+    <br>
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Bảng đặt phòng</h3>
+<table border="1" cellspacing="0" cellpadding="5">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên khách hàng</th>
+        <th>Số đêm đặt</th>
+        <th>Trạng thái</th>
+        <th>Phòng</th>
+        <th>Chức năng</th>
+    </tr>
+    </thead>
+    <tbody>
+        <th:block th:each="datPhong :${listDatPhong}">
+            <tr th:object="${datPhong}">
+                <td th:text="*{id}"></td>
+                <td th:text="*{tenKhachHang}"></td>
+                <td th:text="*{soDemDat}"></td>
+                <td th:text="*{trangThai ? 'Đã thanh toán' : 'Chưa thanh toán'}"></td>
+                <td th:text="*{phong.tenPhong}"></td>
+                <td>
+                    <a th:href="@{|/datphong/viewUpdate/*{id}|}">Sửa</a>
+                    <a th:href="@{|/datphong/xoa?id=*{id}|}">Xóa</a>
+                </td>
+            </tr>
+        </th:block>
+    </tbody>
+</table>
+</body>
+</html>
